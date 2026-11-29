@@ -13,6 +13,7 @@
 #include "soft_combiner.h"
 
 // JS8Call Plus: the js8core-plus decoder (vendor/js8core-plus, MIT licence).
+#include "JS8_Main/DriftingDateTime.h"
 #include "callsign_hints.hpp"
 #include "js8core/decoder.hpp"
 #include "js8core/decoder_state.hpp"
@@ -2647,9 +2648,14 @@ class Worker : public QObject {
             out.nsubmodes = in.nsubmodes;
             out.deep = plusDeepDecoding().load();
 
+            // The audio buffer follows the drifted clock (Detector), so a
+            // station's time offset moves with the drift: the hints store
+            // each heard station's time less the drift and expect it back
+            // with the drift of this decode (hint time check).
+            task.drift_ms_at_capture = DriftingDateTime::drift();
             plusHints().fill(task, Clock::now());
 
-            js8core::legacy_decode(task, [&emitEvent](ev::Variant const &event) {
+            js8core::legacy_decode(task, [&emitEvent, &task](ev::Variant const &event) {
                 if (auto const *e = std::get_if<ev::DecodeStarted>(&event)) {
                     emitEvent(::JS8::Event::DecodeStarted{e->submodes});
                 } else if (auto const *e = std::get_if<ev::SyncStart>(&event)) {
@@ -2668,7 +2674,7 @@ class Worker : public QObject {
                     }
                     emitEvent(s);
                 } else if (auto const *e = std::get_if<ev::Decoded>(&event)) {
-                    plusHints().note(*e, Clock::now());
+                    plusHints().note(*e, Clock::now(), task.drift_ms_at_capture);
                     emitEvent(::JS8::Event::Decoded{e->utc, e->snr, e->xdt,
                                                     e->frequency, e->data,
                                                     e->type, e->quality,
