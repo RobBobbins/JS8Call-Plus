@@ -55,8 +55,10 @@ Most of the extra work is JS8Call Plus trying your own callsign and the
 stations you heard in the last 10 minutes. These figures are with a full
 list of 17 callsigns.
 
-Not measured yet: Deep Decoding with callsigns, Raspberry Pi and older
-PCs.
+Raspberry Pi 3, crowded Normal band: 60.9 s to decode a 15 s period
+with callsign hints, 12.9 s without.
+
+Not measured yet: Deep Decoding with callsigns and older PCs.
 
 ## What's different from JS8Call-improved 3.0.3
 
