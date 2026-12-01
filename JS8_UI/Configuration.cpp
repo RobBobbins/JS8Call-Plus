@@ -217,6 +217,16 @@ const char *const versionedFrequenciesSettingsKey =
 
 const char *const v2FrequenciesSettingsKey =
     "FrequenciesForRegionModes_01";
+
+// JS8Call Plus: Settings > General > Behavior > Enable Callsign Hints is
+// shown only in the Raspberry Pi build (64-bit ARM Linux), unticked by
+// default. On a Raspberry Pi 3 the callsign hints take 61 s to decode a
+// crowded 15 s Normal period, 12.9 s without them.
+#if defined(__linux__) && defined(__aarch64__)
+constexpr bool kCallsignHintsSetting = true;
+#else
+constexpr bool kCallsignHintsSetting = false;
+#endif
 }// namespace
 
 //
@@ -718,6 +728,7 @@ class Configuration::impl final : public QDialog {
     bool relay_disabled_;
     bool monitor_off_at_startup_;
     bool deep_decoding_;
+    bool callsign_hints_;
     bool transmit_off_at_startup_;
     bool monitor_last_used_;
     bool insert_blank_;
@@ -954,6 +965,11 @@ bool Configuration::monitor_off_at_startup() const {
     return m_->monitor_off_at_startup_;
 }
 bool Configuration::deep_decoding() const { return m_->deep_decoding_; }
+// JS8Call Plus: the Enable Callsign Hints checkbox is in the Raspberry Pi
+// build only (64-bit ARM Linux). Every other build always uses the hints.
+bool Configuration::callsign_hints() const {
+    return !kCallsignHintsSetting || m_->callsign_hints_;
+}
 bool Configuration::transmit_off_at_startup() const {
     return m_->transmit_off_at_startup_;
 }
@@ -1906,6 +1922,8 @@ void Configuration::impl::initialize_models() {
     ui_->relay_disabled_check_box->setChecked(relay_disabled_);
     ui_->monitor_off_check_box->setChecked(monitor_off_at_startup_);
     ui_->deep_decoding_check_box->setChecked(deep_decoding_);
+    ui_->callsign_hints_check_box->setChecked(callsign_hints_);
+    ui_->callsign_hints_check_box->setVisible(kCallsignHintsSetting);
     ui_->transmit_off_check_box->setChecked(transmit_off_at_startup_);
     ui_->monitor_last_used_check_box->setChecked(monitor_last_used_);
     ui_->stations_table_view->setEnabled(
@@ -2297,6 +2315,7 @@ void Configuration::impl::read_settings() {
     relay_disabled_ = settings_->value("RelayOFF", false).toBool();
     monitor_off_at_startup_ = settings_->value("MonitorOFF", false).toBool();
     deep_decoding_ = settings_->value("DeepDecoding", false).toBool();
+    callsign_hints_ = settings_->value("CallsignHints", false).toBool();
     transmit_off_at_startup_ = settings_->value("TransmitOFF", false).toBool();
     monitor_last_used_ = settings_->value("MonitorLastUsed", false).toBool();
     spot_to_reporting_networks_ =
@@ -2674,6 +2693,7 @@ void Configuration::impl::write_settings() {
     settings_->setValue("RelayOFF", relay_disabled_);
     settings_->setValue("MonitorOFF", monitor_off_at_startup_);
     settings_->setValue("DeepDecoding", deep_decoding_);
+    settings_->setValue("CallsignHints", callsign_hints_);
     settings_->setValue("TransmitOFF", transmit_off_at_startup_);
     settings_->setValue("MonitorLastUsed", monitor_last_used_);
     settings_->setValue("PSKReporter", spot_to_reporting_networks_);
@@ -3346,6 +3366,7 @@ void Configuration::impl::accept() {
     relay_disabled_ = ui_->relay_disabled_check_box->isChecked();
     monitor_off_at_startup_ = ui_->monitor_off_check_box->isChecked();
     deep_decoding_ = ui_->deep_decoding_check_box->isChecked();
+    callsign_hints_ = ui_->callsign_hints_check_box->isChecked();
     transmit_off_at_startup_ = ui_->transmit_off_check_box->isChecked();
     monitor_last_used_ = ui_->monitor_last_used_check_box->isChecked();
     miles_ = ui_->miles_check_box->isChecked();

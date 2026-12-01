@@ -375,6 +375,16 @@
                    </widget>
                   </item>
                   <item>
+                   <widget class="QCheckBox" name="callsign_hints_check_box">
+                    <property name="text">
+                     <string>Enable Callsign Hints</string>
+                    </property>
+                    <property name="checked">
+                     <bool>false</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
                    <widget class="QCheckBox" name="transmit_off_check_box">
                     <property name="text">
                      <string>Transmitter (TX) off at startup</string>

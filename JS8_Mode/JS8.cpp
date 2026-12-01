@@ -2588,6 +2588,13 @@ std::atomic<bool> &plusDeepDecoding() {
     static std::atomic<bool> deep{false};
     return deep;
 }
+
+// Off: the decoder gets no callsigns, so it makes no callsign-hint tries.
+// Heard stations are still collected, so turning it on works at once.
+std::atomic<bool> &plusCallsignHints() {
+    static std::atomic<bool> enabled{true};
+    return enabled;
+}
 } // namespace
 
 namespace JS8 {
@@ -2653,7 +2660,9 @@ class Worker : public QObject {
             // each heard station's time less the drift and expect it back
             // with the drift of this decode (hint time check).
             task.drift_ms_at_capture = DriftingDateTime::drift();
-            plusHints().fill(task, Clock::now());
+            if (plusCallsignHints().load()) {
+                plusHints().fill(task, Clock::now());
+            }
 
             js8core::legacy_decode(task, [&emitEvent, &task](ev::Variant const &event) {
                 if (auto const *e = std::get_if<ev::DecodeStarted>(&event)) {
@@ -2783,6 +2792,10 @@ void JS8::Decoder::decode() {
 
 void JS8::Decoder::setDeepDecoding(bool const enabled) {
     plusDeepDecoding().store(enabled);
+}
+
+void JS8::Decoder::setCallsignHints(bool const enabled) {
+    plusCallsignHints().store(enabled);
 }
 
 void JS8::Decoder::setMyCall(QString const &callsign) {

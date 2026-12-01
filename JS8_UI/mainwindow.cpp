@@ -2152,6 +2152,7 @@ void UI_Constructor::decodeStart() {
                          << QString("(%1)").arg(dec_data.params.kszI);
 
     m_decoder.setDeepDecoding(m_config.deep_decoding());
+    m_decoder.setCallsignHints(m_config.callsign_hints());
     m_decoder.setMyCall(m_config.my_callsign());
     m_decoder.decode();
 }

@@ -104,8 +104,10 @@ class Decoder : public QObject {
     void decode();
 
     // JS8Call Plus: Settings > General > Behavior > Enable Deep Decoding,
-    // and the station callsign used for the decoder's callsign hints.
+    // Enable Callsign Hints (Raspberry Pi build only), and the station
+    // callsign used for the decoder's callsign hints.
     void setDeepDecoding(bool enabled);
+    void setCallsignHints(bool enabled);
     void setMyCall(QString const &callsign);
 };
 } // namespace JS8
