@@ -49,8 +49,7 @@ transmit period. **Decode time** is how long one period takes to decode.
 | Noise only           | Normal (15 s) | 0.13%         | 1.5%         | 0.02 s            | 0.22 s           |
 
 The busiest case, a crowded Normal band, uses 40% of one core. On this
-12-core processor, that is about 2% of the whole processor. On that
-band, JS8Call Plus decoded 423 frames where 3.0.3 decoded 140.
+12-core processor, that is about 2% of the whole processor.
 
 Most of the extra work is JS8Call Plus trying your own callsign and the
 stations you heard in the last 10 minutes. These figures are with a full
