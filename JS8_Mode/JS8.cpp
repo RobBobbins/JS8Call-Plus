@@ -2589,8 +2589,9 @@ std::atomic<bool> &plusDeepDecoding() {
     return deep;
 }
 
-// Off: the decoder gets no callsigns, so it makes no callsign-hint tries.
-// Heard stations are still collected, so turning it on works at once.
+// Off: the decoder gets no callsigns and no heard heartbeats, so it makes no
+// callsign-hint tries and no heartbeat matching. Heard stations and
+// heartbeats are still collected, so turning it on works at once.
 std::atomic<bool> &plusCallsignHints() {
     static std::atomic<bool> enabled{true};
     return enabled;
