@@ -13,7 +13,7 @@ set -euo pipefail
 
 # --- Variables ---
 JS8_ARCH=$(uname -m)
-JS8_SOURCE="https://github.com/RobBobbins/JS8Call-Plus.git"
+JS8_SOURCE="https://github.com/VA3OSO/JS8Call-Plus.git"
 JS8_BUILD_BRANCH="main"
 
 # AppImage uses x86_64 and aarch64 — not Debian's amd64/arm64

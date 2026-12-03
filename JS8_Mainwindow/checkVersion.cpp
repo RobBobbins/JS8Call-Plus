@@ -33,7 +33,7 @@ void UI_Constructor::checkVersion(bool const alertOnUpToDate) {
                         60, "New Updates Available",
                         QString("A new version (%1) of JS8Call Plus is now "
                                 "available. Please see the <a "
-                                "href='https://github.com/RobBobbins/"
+                                "href='https://github.com/VA3OSO/"
                                 "JS8Call-Plus/releases'>GitHub "
                                 "Releases</a> for more details.")
                             .arg(content),
@@ -56,7 +56,7 @@ void UI_Constructor::checkVersion(bool const alertOnUpToDate) {
             });
 
     qCDebug(mainwindow_js8) << "Checking for Updates...";
-    QUrl url("https://github.com/RobBobbins/JS8Call-Plus/releases/"
+    QUrl url("https://github.com/VA3OSO/JS8Call-Plus/releases/"
              "latest/download/version.txt");
     QNetworkRequest r(url);
     m->get(r);

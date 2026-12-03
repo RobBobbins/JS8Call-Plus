@@ -34,7 +34,7 @@ The build downloads:
 Terminal, in the folder where the code should go:
 
 ```sh
-git clone https://github.com/RobBobbins/JS8Call-Plus.git
+git clone https://github.com/VA3OSO/JS8Call-Plus.git
 cd JS8Call-Plus
 ```
 

@@ -4,7 +4,7 @@
 #endif
 #pragma message "AppVersion is: " + MyAppVersion
 #define MyAppPublisher "JS8Call Plus"
-#define MyAppURL "https://github.com/RobBobbins/JS8Call-Plus"
+#define MyAppURL "https://github.com/VA3OSO/JS8Call-Plus"
 #define MyAppExeName "JS8Call-Plus.exe"
 ; SrcRoot is the checked-out repo, passed in by the build workflow (/DSrcRoot=...)
 #ifndef SrcRoot
