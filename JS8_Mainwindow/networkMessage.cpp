@@ -334,6 +334,38 @@ if(type == "STATION.SET_SPOT") {
         return;
     }
 
+    /** @brief STATION.SET_MONITOR: Turns the RX button on or off; refused
+     *  while transmitting.
+     *  @note JS8Call Plus */
+    if (type == "STATION.SET_MONITOR") {
+        if (m_transmitting) {
+            sendNetworkMessage("STATION.SET_MONITOR", "", {
+                {"_ID", id},
+                {"MONITOR", QVariant(ui->monitorButton->isChecked())},
+                {"ERROR", QString("Cannot change RX while transmitting")},
+            });
+            return;
+        }
+        on_monitorButton_clicked(QVariant(message.value()).toBool());
+        sendNetworkMessage("STATION.SET_MONITOR", "", {
+            {"_ID", id},
+            {"MONITOR", QVariant(ui->monitorButton->isChecked())},
+        });
+        return;
+    }
+
+    /** @brief STATION.SET_TX_ENABLED: Turns the TX button on or off; off
+     *  also stops a transmission in progress.
+     *  @note JS8Call Plus */
+    if (type == "STATION.SET_TX_ENABLED") {
+        ui->monitorTxButton->setChecked(QVariant(message.value()).toBool());
+        sendNetworkMessage("STATION.SET_TX_ENABLED", "", {
+            {"_ID", id},
+            {"TX_ENABLED", QVariant(ui->monitorTxButton->isChecked())},
+        });
+        return;
+    }
+
     /** @brief STATION.SET_AUTO_REPLY: Toggle auto-reply mode.
      *  @note API 2.6+ */
     if (type == "STATION.SET_AUTO_REPLY") {

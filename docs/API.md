@@ -52,6 +52,9 @@ The steps above are
 | [STATION.SET_STATUS](#stationset_status)     | 2.3 |
 | [STATION.GET_SPOT](#stationget_spot)         | 3.0 |
 | [STATION.SET_SPOT](#stationset_spot)         | 3.0 |
+| [STATION.GET_CONFIG](#stationget_config)     | 3.0 |
+| [STATION.SET_MONITOR](#stationset_monitor)   | JS8Call Plus |
+| [STATION.SET_TX_ENABLED](#stationset_tx_enabled) | JS8Call Plus |
 | [RX.GET_CALL_ACTIVITY](#rxget_call_activity) | 2.3 |
 | [RX.GET_CALL_SELECTED](#rxget_call_selected) | 2.3 |
 | [RX.GET_BAND_ACTIVITY](#rxget_band_activity) | 2.3 |
@@ -441,6 +444,67 @@ Sets status of SPOT setting
 | Response |
 |----------|
 |{"params":{"_ID":270409737648,"value":true},"type":"STATION.SPOT","value":""}|
+
+
+# STATION.GET_CONFIG
+`API >= 3.0`
+
+Gets the mode settings and the state of the RX and TX buttons
+
+| End Point |
+|-----------|
+|{"params":{},"type":"STATION.GET_CONFIG","value":""}|
+
+| Requirements | |
+|--------------|-|
+| value        | empty string |
+
+| Response |
+|----------|
+|{"params":{"AUTOREPLY_CONFIRMATION":false,"AUTO_REPLY":true,"AVOID_ALLCALL":false,"CAN_HB":true,"HBACK":true,"HB_INTERVAL":0,"HB_TIMER_ACTIVE":false,"JS8HB":true,"MONITOR":true,"MULTI_DECODER":false,"MY_GROUPS":["@TESTG"],"SPEED":1,"TX_ENABLED":true,"_ID":432971726},"type":"STATION.CONFIG","value":""}|
+
+`MONITOR` is the RX button, `TX_ENABLED` is the TX button. JS8Call turns RX off by itself while it transmits, so `MONITOR` is false during a transmission.
+
+
+# STATION.SET_MONITOR
+`JS8Call Plus`
+
+Turns the RX button on or off. Refused while transmitting.
+
+| End Point |
+|-----------|
+|{"params":{},"type":"STATION.SET_MONITOR","value":"false"}|
+
+| Requirements | |
+|--------------|-|
+| value        | true/false |
+
+| Response |
+|----------|
+|{"params":{"MONITOR":false,"_ID":432971931},"type":"STATION.SET_MONITOR","value":""}|
+|{"params":{"ERROR":"Cannot change RX while transmitting","MONITOR":false,"_ID":432981975},"type":"STATION.SET_MONITOR","value":""}|
+
+`MONITOR` is the state of the RX button after the command. `ERROR` is present only when the command was refused.
+
+
+# STATION.SET_TX_ENABLED
+`JS8Call Plus`
+
+Turns the TX button on or off. Turning it off also stops a transmission in progress, as clicking the TX button does.
+
+| End Point |
+|-----------|
+|{"params":{},"type":"STATION.SET_TX_ENABLED","value":"false"}|
+
+| Requirements | |
+|--------------|-|
+| value        | true/false |
+
+| Response |
+|----------|
+|{"params":{"TX_ENABLED":false,"_ID":432972498},"type":"STATION.SET_TX_ENABLED","value":""}|
+
+`TX_ENABLED` is the state of the TX button after the command.
 
 
 # RX.GET_CALL_ACTIVITY
